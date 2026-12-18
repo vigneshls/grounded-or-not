@@ -1,0 +1,88 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #192f2c;
+  background: #f6f7f3;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+main { width: min(1120px, 92%); margin: clamp(24px, 5vh, 68px) auto }
+header, nav, .heading, .actions { display: flex; align-items: center; gap: 12px }
+.mark { background: #124e41; color: white; padding: 12px; border-radius: 16px; display: flex }
+h1 { font: 600 clamp(28px, 4vw, 40px)/1.1 Georgia, serif; letter-spacing: -1.5px }
+h1, h2, p, blockquote { margin: 0 }
+h1 em { color: #197157 }
+header p, #count, small, footer, .local { color: #566865; font-size: 14px }
+header p { margin-top: 5px; font-size: 16px }
+.local, #count { margin-left: auto }
+.local::before { content: '●'; color: #23805e; margin-right: 7px }
+nav { margin: 30px 0 18px; gap: 8px; flex-wrap: wrap; font-size: 14px }
+nav strong { margin-right: 6px }
+button {
+  border: 1px solid #d1dad4;
+  border-radius: 8px;
+  background: white;
+  color: #354c46;
+  font: 500 14px/1.5 "Segoe UI", system-ui, sans-serif;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+button:hover, [aria-pressed=true] { background: #e0f2e7; color: #12513c; border-color: #408069 }
+:focus-visible { outline: 3px solid #78b99f; outline-offset: 2px }
+.workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid #d8e0d9;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 5px 20px #173b2b07;
+}
+form, section { padding: clamp(20px, 2.5vw, 32px) }
+section { border-left: 1px solid #dde4df; overflow-wrap: anywhere }
+label, h2 { font-size: 18px; font-weight: 650; letter-spacing: -.4px }
+textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 15px;
+  margin: 10px 0 22px;
+  color: #273b36;
+  background: #fcfdfb;
+  border: 1px solid #c9d4ce;
+  border-radius: 9px;
+  resize: vertical;
+  font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+}
+.actions button { padding: 10px 20px; font-size: 15px; font-weight: 600 }
+[type=submit] { background: #125842; color: white; border-color: transparent }
+[type=submit]:hover { background: #083d2e }
+[type=submit] span { margin-left: 12px; font-size: 18px }
+[type=reset] { border-color: transparent }
+.heading { margin-bottom: 18px }
+article { border-top: 1px solid #e3e9e3; padding: 16px 0 }
+article:last-child { padding-bottom: 0 }
+article span {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  text-transform: capitalize;
+  font-size: 13px;
+  font-weight: 650;
+}
+.supported { background: #dcf4e5; color: #146342 }
+.unsupported { background: #fff0ce; color: #825008 }
+.contradicted { background: #ffe4e0; color: #962e24 }
+article p { margin-top: 6px; font-weight: 550 }
+small { display: block; margin-top: 3px }
+blockquote { border-left: 3px solid #b8cec1; padding-left: 12px; margin-top: 10px; font-size: 14px; color: #445b54 }
+blockquote::before { content: "Policy  "; white-space: pre; color: #315947; font-weight: 650 }
+footer { margin: 20px 0 }
+footer strong { margin-right: 8px; color: #334e46 }
+@media (max-width: 800px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) }
+  section { border-left: 0; border-top: 1px solid #dde4df }
+  .local { display: none }
+  header { align-items: flex-start }
+  nav { margin-top: 22px }
+  nav strong { width: 100% }
+  button { padding: 6px 10px }
+  textarea { font-size: 16px }
+}

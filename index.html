@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grounded or not? · Policy checker</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="checker.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mark" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 11Q11 7 3 8v17q8-1 13 3 5-4 13-3V8q-2 0-4 .5M16 17v11"/>
+        <path d="m13 7 4 4 8-8" stroke="#c1ee94" stroke-width="2.8"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Grounded or <em>not?</em></h1>
+      <p>Check each claim in a support reply against a policy.</p>
+    </div>
+    <span class="local">Runs locally</span>
+  </header>
+  <nav id="examples" aria-label="Load an example"><strong>Try an example</strong></nav>
+  <div class="workspace">
+    <form>
+      <label for="reference">Reference policy</label>
+      <textarea id="reference" rows="6" placeholder="Paste the policy here…" required></textarea>
+      <label for="answer">AI answer</label>
+      <textarea id="answer" rows="4" placeholder="Paste a reply to check…" required></textarea>
+      <div class="actions">
+        <button type="submit">Check claims <span aria-hidden="true">→</span></button>
+        <button type="reset">Clear</button>
+      </div>
+    </form>
+    <section aria-live="polite" aria-labelledby="report">
+      <div class="heading"><h2 id="report">Claim review</h2><span id="count"></span></div>
+      <div id="results"></div>
+    </section>
+  </div>
+  <footer>
+    <strong>Reading the results</strong>
+    This checker looks for close wording and direct negations. An unsupported claim may still be true, especially if it's a paraphrase.
+  </footer>
+</main>
+</body>
+</html>
